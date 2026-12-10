@@ -1,0 +1,17 @@
+{
+  "name": "question-agent",
+  "version": "0.1.0",
+  "description": "Watch two checks get an AI agent to ask instead of guess. Runs on your own computer.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}

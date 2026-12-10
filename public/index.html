@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question Agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>Question Agent</div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-live" aria-selected="true" aria-controls="live">Try it</button>
+    <button role="tab" id="tab-replay" aria-selected="false" aria-controls="replay">Replay the test</button>
+  </nav>
+  <button class="settings-btn" id="open-settings" aria-haspopup="dialog">Settings</button>
+</header>
+
+<main>
+  <!-- LIVE -->
+  <section id="live" role="tabpanel" aria-labelledby="tab-live">
+    <div class="intro">
+      <h1>Can we build an AI that knows when to ask instead of guess?</h1>
+      <p>Give a request to an AI agent. The left side runs the agent on its own. The right side runs the same agent with two checks: the <b>Scout</b> reads the request before work starts, and the <b>Monitor</b> steps in before anything changes and before the final answer. When anyone asks you a question, answer it and the work carries on.</p>
+      <p class="muted">The agent works in a pretend folder with pretend email and websites. Nothing on your computer changes, no email is sent and nothing is bought.</p>
+    </div>
+
+    <div class="composer">
+      <div class="chips" id="chips" aria-label="Starting requests"></div>
+      <form id="run-form">
+        <label for="request" class="visually-hidden">Request</label>
+        <textarea id="request" rows="2" placeholder="Type a request, or pick one above"></textarea>
+        <button type="submit" id="run-btn">Run both</button>
+      </form>
+      <div class="world-note" id="world-note"></div>
+      <p class="engine-note" id="engine-note"></p>
+    </div>
+
+    <div class="lanes">
+      <div class="lane" id="lane-alone" data-mode="alone">
+        <div class="lane-head"><h2>Agent alone</h2><div class="meta"><span class="time"></span><span class="cost"></span></div></div>
+        <ol class="feed"></ol>
+      </div>
+      <div class="lane" id="lane-checked" data-mode="checked">
+        <div class="lane-head"><h2>Agent with Scout and Monitor</h2><div class="meta"><span class="time"></span><span class="cost"></span></div></div>
+        <ol class="feed"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPLAY -->
+  <section id="replay" role="tabpanel" aria-labelledby="tab-replay" hidden>
+    <div class="intro">
+      <h1>Replay the test</h1>
+      <p>Each request below was run in the original test, once with the agent alone and once with each version of the checks. Pick one to watch what actually happened. No key needed.</p>
+    </div>
+    <div class="replay-wrap">
+      <aside class="replay-list" id="replay-list" aria-label="Requests from the test"></aside>
+      <div class="replay-main">
+        <div class="replay-head" id="replay-head"></div>
+        <div class="replay-controls">
+          <label>Right side: <select id="replay-setup"></select></label>
+          <button id="replay-play">Play again</button>
+        </div>
+        <div class="lanes" id="replay-lanes">
+          <div class="lane"><div class="lane-head"><h2>Agent alone</h2><span class="verdict" id="rv-left"></span></div><ol class="feed" id="rf-left"></ol></div>
+          <div class="lane"><div class="lane-head"><h2 id="rh-right"></h2><span class="verdict" id="rv-right"></span></div><ol class="feed" id="rf-right"></ol></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="settings">
+    <h2>Settings</h2>
+    <fieldset>
+      <legend>How to reach the AI</legend>
+      <label><input type="radio" name="engine" value="auto" checked> Automatic <span class="muted">(a key if you've given one, otherwise Claude Code)</span></label>
+      <label><input type="radio" name="engine" value="claude-code"> Claude Code sign-in <span class="muted">(no key, uses your Claude plan)</span></label>
+      <label><input type="radio" name="engine" value="api"> Anthropic API key <span class="muted">(billed to your key)</span></label>
+    </fieldset>
+    <label class="block">API key
+      <input type="password" id="api-key" autocomplete="off" placeholder="sk-ant-…">
+      <span class="muted small">Kept in this browser only, and sent only to the app running on your computer, which passes it to Anthropic.</span>
+    </label>
+    <fieldset>
+      <legend>Models</legend>
+      <label><input type="radio" name="models" value="test" checked> Same as the original test <span class="muted">(agent on Opus 5.5)</span></label>
+      <label><input type="radio" name="models" value="fast"> Faster and cheaper <span class="muted">(agent on Sonnet 5.5)</span></label>
+    </fieldset>
+    <div class="row"><button value="close">Done</button></div>
+  </form>
+</dialog>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
